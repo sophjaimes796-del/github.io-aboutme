@@ -1,0 +1,259 @@
+<title>Sophia Jaimes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one quiet left-aligned column, lilac hairlines, a recipe card as the one flourish */
+  :root {
+    --bg: #fbfafd;
+    --fg: #2a2433;
+    --muted: #6c6480;
+    --accent: #8a74c0;
+    --soft: #efe9f8;
+    --line: #e3dcee;
+    --card: #ffffff;
+    --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16131c; --fg: #efebf5; --muted: #a8a0b9; --accent: #c1b0ea;
+      --soft: #251f31; --line: #312a3d; --card: #1d1925; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16131c; --fg: #efebf5; --muted: #a8a0b9; --accent: #c1b0ea;
+    --soft: #251f31; --line: #312a3d; --card: #1d1925; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-block: 72px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  /* Top of the page */
+  header { display: flex; flex-direction: column; gap: 22px; }
+  .mark {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-size: 26px;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(48px, 9vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 em { color: var(--accent); }
+  .lede { font-size: 19px; max-width: 60ch; margin: 0; }
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 8px 10px;
+    list-style: none; padding: 0; margin: 4px 0 0;
+  }
+  .tags li {
+    font-size: 13.5px; color: var(--muted);
+    padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+  }
+
+  /* Sections */
+  section { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); padding-top: 28px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+  section p { margin: 0; max-width: 64ch; }
+  .muted { color: var(--muted); }
+
+  /* Recipe card */
+  .recipe {
+    margin-top: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 28px;
+  }
+  .recipe h3 { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 26px; margin: 0 0 4px; }
+  .recipe .sub { font-size: 14.5px; color: var(--muted); }
+  .recipe dl { margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; }
+  .recipe dt { color: var(--muted); }
+  .recipe dd { margin: 0; }
+  .recipe ul, .recipe ol { margin: 8px 0 0; padding-left: 20px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+  .recipe li::marker { color: var(--accent); }
+  .recipe .label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .recipe .method { margin-top: 18px; }
+
+  /* "Things I love" list */
+  .list { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; }
+  .list li {
+    display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .list li:last-child { border-bottom: 0; }
+  .list .k { font-weight: 600; font-size: 15px; }
+  .list .v { color: var(--muted); font-size: 15.5px; }
+
+  /* Contact */
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+  .email { font-family: var(--display); font-size: 26px; user-select: all; overflow-wrap: anywhere; }
+  button.copy {
+    font: 500 13.5px var(--body); color: var(--fg);
+    background: var(--soft); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  button.copy:hover { border-color: var(--accent); }
+
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  /* Phone-sized screens */
+  @media (max-width: 620px) {
+    .wrap { padding-block: 48px 40px; gap: 48px; }
+    .recipe { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; gap: 8px; }
+    .list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">SJ</div>
+    <p class="eyebrow">About me</p>
+    <h1>Hi, I&rsquo;m <em>Sophia.</em></h1>
+    <p class="lede">I grew up in Bloomington, Indiana, and I&rsquo;m a student at IU&rsquo;s Kelley School of Business. I love to cook, I race bikes, and I&rsquo;m always happiest around good food, good people, and a few dogs.</p>
+    <ul class="tags" aria-label="Quick facts">
+      <li>Bloomington, Indiana</li>
+      <li>Kelley, Class of 2028</li>
+      <li>Home cook</li>
+      <li>Fluent in Spanish</li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="kitchen">
+    <p class="eyebrow">In the kitchen</p>
+    <h2 id="kitchen">Cooking is my passion</h2>
+    <p>If I have a free afternoon, I&rsquo;m probably cooking. It&rsquo;s the thing I love most, and I like making cooking content to share what I make. I&rsquo;ve also seen the professional side: during a seasonal internship at Crystal Signature Events in Indianapolis, I worked in culinary operations, learned menu planning and food prep, and helped run events for more than 250 guests.</p>
+    <div class="recipe" aria-label="About me, written as a recipe">
+      <div>
+        <h3>Sophia, the recipe</h3>
+        <p class="sub">A Bloomington original.</p>
+        <dl>
+          <dt>Serves</dt><dd>Friends, family, anyone hungry</dd>
+          <dt>Origin</dt><dd>Bloomington, Indiana</dd>
+          <dt>Pairs with</dt><dd>A long bike ride</dd>
+        </dl>
+      </div>
+      <div>
+        <p class="label">Ingredients</p>
+        <ul>
+          <li>A big love of cooking</li>
+          <li>A generous splash of Spanish</li>
+          <li>1 organized, numbers-minded brain</li>
+          <li>Little 500 legs</li>
+          <li>A soft spot for dogs</li>
+        </ul>
+        <p class="label method">Method</p>
+        <ol>
+          <li>Mix with good company.</li>
+          <li>Serve warm.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="outside">
+    <p class="eyebrow">Outside the kitchen</p>
+    <h2 id="outside">A few other things I love</h2>
+    <ul class="list">
+      <li><span class="k">Cycling</span><span class="v">I&rsquo;m co-captain of the Mezcla Cycling Team, a 15-rider Little 500 team. I help organize our rides, manage our budget and sponsors, and mentor new riders. When I can&rsquo;t ride outside, I&rsquo;m on the Peloton.</span></li>
+      <li><span class="k">Dogs</span><span class="v">I work at Mannered Mutts, where I take care of the dogs and help trainers during classes.</span></li>
+      <li><span class="k">The ocean</span><span class="v">Kayaking in the ocean is one of my favorite things to do.</span></li>
+      <li><span class="k">Languages</span><span class="v">I&rsquo;m fluent in Spanish.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="school">
+    <p class="eyebrow">School</p>
+    <h2 id="school">What I&rsquo;m studying</h2>
+    <p>At Kelley I&rsquo;m majoring in Accounting and International Business, with minors in Informatics and English. I like how the mix lets me work with numbers and systems but also with words and people.</p>
+    <p>On campus I&rsquo;m the Fundraising Director for Women in Business, and I was a Kelley Relations Associate, one of 31 students chosen from 521 applicants.</p>
+  </section>
+
+  <section aria-labelledby="moss">
+    <p class="eyebrow">Back at Moss &amp; Co.</p>
+    <h2 id="moss">Happy to be back</h2>
+    <p>I spent a summer at Moss &amp; Co. helping with client systems and bookkeeping, and I&rsquo;m excited to be rejoining the team. I&rsquo;m looking forward to learning more and getting to know everyone better.</p>
+  </section>
+
+  <section aria-labelledby="contact">
+    <p class="eyebrow">Say hello</p>
+    <h2 id="contact">Let&rsquo;s keep in touch</h2>
+    <div class="contact">
+      <span class="email" id="email">sjaimes@iu.edu</span>
+      <button class="copy" id="copy" type="button">Copy email</button>
+    </div>
+    <p class="muted">You can also find me on <a href="https://www.linkedin.com/in/sophia-jaimes" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </section>
+
+  <footer>Sophia Jaimes &middot; Bloomington, Indiana</footer>
+</main>
+
+<script>
+  // Makes the "Copy email" button copy the email address
+  (function () {
+    var btn = document.getElementById('copy');
+    var email = document.getElementById('email');
+    btn.addEventListener('click', function () {
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy email'; }, 1800);
+      };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(email);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected, press Ctrl+C';
+      };
+      try {
+        navigator.clipboard.writeText(email.textContent.trim()).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  })();
+</script>
